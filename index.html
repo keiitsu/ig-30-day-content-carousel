@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>54jingyi｜30 天 IG 內容 輪播貼文</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#EDEAE3;
+    --cream-soft:#F5F2EB;
+    --olive:#3D4F2A;
+    --olive-deep:#2E3D1F;
+    --ink:#1F2418;
+    --gold:#C9A961;
+    --serif:'Noto Serif TC', serif;
+    --sans:'Noto Sans TC', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:var(--sans);
+    background:#D9D5CC;
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;padding:32px 16px;color:var(--ink);
+  }
+
+  .ig-frame{
+    width:440px;background:#fff;border-radius:18px;
+    box-shadow:0 18px 50px rgba(0,0,0,.18);
+    overflow:hidden;border:1px solid #e6e2d8;
+  }
+  .ig-header{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 14px;border-bottom:1px solid #efece4;
+  }
+  .ig-avatar{
+    width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg,#3D4F2A,#8aa05c);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:var(--serif);font-weight:600;font-size:13px;
+  }
+  .ig-meta{display:flex;flex-direction:column;line-height:1.2;}
+  .ig-meta .name{font-weight:600;font-size:13px;}
+  .ig-meta .sub{font-size:11px;color:#888;}
+  .ig-dots{margin-left:auto;color:#666;font-size:18px;letter-spacing:2px;}
+
+  .carousel{
+    position:relative;width:400px;height:500px;
+    margin:10px auto;overflow:hidden;border-radius:8px;
+    user-select:none;
+  }
+  .track{
+    display:flex;width:100%;height:100%;
+    transition:transform .45s cubic-bezier(.22,.7,.25,1);
+    will-change:transform;
+  }
+  .slide{
+    flex:0 0 100%;width:400px;height:500px;
+    position:relative;padding:30px 32px 64px;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  .slide.bg-cream{background:var(--cream);color:var(--ink);}
+  .slide.bg-olive{background:var(--olive);color:var(--cream);}
+
+  /* 左上品牌 */
+  .brand{
+    font-family:var(--serif);font-size:13px;
+    letter-spacing:.5px;font-weight:500;opacity:.85;
+  }
+
+  /* 右上 數字章 */
+  .numchip{
+    position:absolute;top:24px;left:32px;
+    width:28px;height:28px;border-radius:50%;
+    border:1.5px solid currentColor;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:14px;font-weight:600;
+    opacity:.95;
+  }
+  /* 右上頁碼 */
+  .pagenum{
+    position:absolute;top:30px;right:32px;
+    font-family:var(--serif);font-size:13px;
+    letter-spacing:1px;opacity:.65;
+  }
+
+  /* 內容主體 */
+  .body{
+    flex:1;display:flex;flex-direction:column;
+    justify-content:flex-start;margin-top:48px;
+  }
+  .eyebrow{
+    font-family:var(--sans);font-size:11px;
+    letter-spacing:3px;text-transform:uppercase;
+    margin-bottom:10px;opacity:.55;
+  }
+
+  /* 大標 */
+  .h1{
+    font-family:var(--serif);font-weight:700;
+    font-size:24px;line-height:1.45;letter-spacing:.5px;
+    margin-bottom:14px;
+  }
+  .h-cover{
+    font-family:var(--serif);font-weight:700;
+    font-size:24px;line-height:1.5;letter-spacing:.5px;
+  }
+
+  /* highlight 反白章節詞 */
+  .hl{
+    background:var(--ink);color:var(--cream);
+    padding:1px 8px 3px;border-radius:2px;
+    font-family:var(--serif);font-weight:700;
+    display:inline-block;line-height:1.3;
+  }
+  .bg-olive .hl{background:var(--cream);color:var(--olive-deep);}
+
+  /* 內文段落 */
+  .p{
+    font-family:var(--serif);
+    font-size:14px;line-height:1.85;letter-spacing:.3px;
+    margin-bottom:12px;
+    opacity:.92;
+  }
+
+  /* 引言（左綠線） */
+  .quote{
+    margin-top:auto;margin-bottom:6px;
+    padding-left:12px;
+    border-left:2px solid currentColor;
+    font-family:var(--serif);font-weight:700;
+    font-size:15px;line-height:1.7;
+    letter-spacing:.5px;
+  }
+
+  /* 封面樣式 */
+  .cover .cover-tag{
+    font-family:var(--sans);font-size:11px;
+    letter-spacing:3px;color:var(--gold);
+    margin-bottom:30px;
+  }
+  .cover .big-num{
+    font-family:var(--serif);font-weight:700;
+    font-size:80px;line-height:1;letter-spacing:0;
+    color:var(--cream);
+    display:flex;align-items:baseline;gap:6px;margin-bottom:12px;
+  }
+  .bg-cream .cover .big-num{color:var(--olive);}
+  .cover .big-num .day{
+    font-size:18px;font-weight:500;letter-spacing:2px;
+  }
+  .cover .cover-h{
+    font-family:var(--serif);font-weight:700;
+    font-size:24px;line-height:1.45;letter-spacing:.5px;
+    margin-bottom:18px;
+  }
+  .cover .cover-sub{
+    font-family:var(--serif);font-size:14px;line-height:1.85;
+    opacity:.6;
+  }
+  .cover .cover-foot{
+    margin-top:auto;font-family:var(--serif);
+    font-size:12px;letter-spacing:3px;opacity:.5;
+  }
+
+  /* BEFORE / AFTER 對比卡片 */
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    margin-top:8px;margin-bottom:auto;
+  }
+  .compare-card{
+    background:rgba(0,0,0,.18);
+    border-radius:6px;padding:14px 14px;
+  }
+  .bg-cream .compare-card{background:rgba(0,0,0,.05);}
+  .compare-eyebrow{
+    font-family:var(--sans);font-size:10px;letter-spacing:3px;
+    opacity:.55;margin-bottom:6px;
+  }
+  .compare-num{
+    font-family:var(--serif);font-weight:700;
+    font-size:24px;letter-spacing:0;line-height:1;
+    margin-bottom:10px;
+  }
+  .compare-card.after .compare-num{color:var(--gold);}
+  .bg-cream .compare-card.after .compare-num{color:var(--olive);}
+  .compare-list{
+    font-family:var(--serif);font-size:12px;
+    line-height:1.85;opacity:.85;
+  }
+
+  /* CTA */
+  .cta-center{
+    flex:1;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+  }
+  .cta-h{
+    font-family:var(--serif);font-weight:700;
+    font-size:24px;line-height:1.55;letter-spacing:.5px;
+    margin-bottom:16px;
+  }
+  .cta-keyword{
+    font-family:var(--serif);font-size:18px;letter-spacing:1px;
+    margin-bottom:8px;
+  }
+  .cta-keyword .hl{font-size:24px;padding:2px 14px 4px;}
+  .cta-sub{
+    font-family:var(--serif);font-size:13px;line-height:1.85;
+    opacity:.65;margin-top:14px;
+  }
+  .cta-tags{
+    margin-top:18px;
+    font-family:var(--sans);font-size:11px;letter-spacing:.5px;
+    opacity:.5;
+  }
+
+  /* 滑動箭頭 */
+  .arrow{
+    position:absolute;right:14px;top:50%;
+    transform:translateY(-50%);
+    width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,.6);color:var(--olive);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;backdrop-filter:blur(4px);
+    animation:nudge 1.6s ease-in-out infinite;z-index:3;
+  }
+  .bg-olive .arrow{background:rgba(237,234,227,.18);color:var(--cream);}
+  @keyframes nudge{
+    0%,100%{transform:translateY(-50%) translateX(0);}
+    50%{transform:translateY(-50%) translateX(5px);}
+  }
+
+  /* 底部 */
+  .footer{
+    position:absolute;left:32px;right:32px;bottom:18px;
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--sans);font-size:11px;letter-spacing:3px;
+    opacity:.7;
+  }
+  .progress{
+    flex:1;margin:0 14px;height:2px;background:currentColor;
+    opacity:.25;border-radius:2px;position:relative;overflow:hidden;
+  }
+  .progress::after{
+    content:'';position:absolute;left:0;top:0;height:100%;
+    background:currentColor;opacity:1;
+    width:var(--p,14%);transition:width .45s ease;
+  }
+
+  /* 控制鈕 */
+  .controls{display:flex;justify-content:center;gap:10px;padding:10px 14px 14px;}
+  .controls button{
+    border:1px solid #d6d2c6;background:#fff;
+    padding:6px 14px;border-radius:999px;
+    font-family:var(--sans);font-size:12px;
+    cursor:pointer;color:#333;transition:all .2s;
+  }
+  .controls button:hover{background:var(--olive);color:#fff;border-color:var(--olive);}
+  .dots{display:flex;align-items:center;gap:6px;margin:0 8px;}
+  .dots span{width:6px;height:6px;border-radius:50%;background:#cfcabc;transition:all .2s;}
+  .dots span.active{background:var(--olive);width:18px;border-radius:3px;}
+
+  .ig-actions{display:flex;gap:14px;padding:10px 14px 6px;font-size:18px;color:#333;}
+  .ig-actions .right{margin-left:auto;}
+  .ig-caption{padding:0 14px 14px;font-size:12px;color:#555;line-height:1.6;}
+  .ig-caption b{color:#222;}
+
+  @media(max-width:480px){
+    .ig-frame{width:100%;max-width:400px;}
+    .carousel{width:100%;max-width:400px;}
+    .slide{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="ig-frame">
+  <div class="ig-header">
+    <div class="ig-avatar">5</div>
+    <div class="ig-meta">
+      <span class="name">54jingyi</span>
+      <span class="sub">底氣實驗室 · 原創內容</span>
+    </div>
+    <div class="ig-dots">···</div>
+  </div>
+
+  <div class="carousel" id="carousel">
+    <div class="track" id="track">
+
+      <!-- 1. 封面 -->
+      <section class="slide bg-olive cover">
+        <div class="brand">@54jingyi</div>
+        <div class="pagenum" style="opacity:.4;">01 / 07</div>
+        <div class="body" style="margin-top:30px;">
+          <div class="cover-tag">AI 教學　·　#03</div>
+          <div class="big-num">30<span class="day">天</span></div>
+          <div class="cover-h">
+            我怎麼用 Claude<br>幫我寫完<br>
+            <span class="hl">一整個月</span>的 IG 內容
+          </div>
+          <div class="cover-sub">
+            不是每天求靈感，<br>
+            不是熬夜擠文案。<br>
+            一次設定，批量產出。
+          </div>
+          <div class="cover-foot">底氣實驗室　JINGYI LAB</div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="footer">
+          <span>SHARE</span>
+          <div class="progress" style="--p:14%;"></div>
+          <span>SAVE</span>
+        </div>
+      </section>
+
+      <!-- 2. 為什麼大多數人卡住 -->
+      <section class="slide bg-cream">
+        <div class="brand">@54jingyi</div>
+        <div class="pagenum">02 / 07</div>
+        <div class="body">
+          <h2 class="h1">為什麼大多數人<br>永遠卡在「想主題」</h2>
+          <p class="p">你不是不勤快，你是沒有系統。</p>
+          <p class="p">每次打開手機準備發文，腦袋就空白——這不是創意問題，是結構問題。</p>
+          <p class="p">沒有明確的內容方向，就算用 AI 也只會產出一堆你用不上的廢話。</p>
+          <p class="p"><span class="hl">真正的問題</span>是在動手之前，你根本不知道自己要對誰說什麼。</p>
+          <div class="quote">方向不清，工具再強也沒用。</div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="footer">
+          <span>SHARE</span>
+          <div class="progress" style="--p:28%;"></div>
+          <span>SAVE</span>
+        </div>
+      </section>
+
+      <!-- 3. 定義內容支柱 -->
+      <section class="slide bg-olive">
+        <div class="brand">@54jingyi</div>
+        <div class="numchip">①</div>
+        <div class="pagenum">03 / 07</div>
+        <div class="body" style="margin-top:60px;">
+          <h2 class="h1">定義你的<span class="hl">內容支柱</span></h2>
+          <p class="p">先給 Claude 一個清楚的你：你是誰、你服務誰、你想建立什麼形象。這三個問題比任何提示詞都重要。</p>
+          <p class="p">我的支柱只有三個：<br>
+            <span class="hl">底氣心態</span>、<span class="hl">AI 實作</span>、<span class="hl">個人品牌</span>。<br>
+            所有內容都從這裡長出來。</p>
+          <p class="p">支柱越清楚，AI 給你的東西就越能直接用，幾乎不需要大幅修改。</p>
+          <div class="quote">先定支柱，才能批量——<br>順序不能反。</div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="footer">
+          <span>SHARE</span>
+          <div class="progress" style="--p:42%;"></div>
+          <span>SAVE</span>
+        </div>
+      </section>
+
+      <!-- 4. 提示詞批量生成主題 -->
+      <section class="slide bg-cream">
+        <div class="brand">@54jingyi</div>
+        <div class="numchip">②</div>
+        <div class="pagenum">04 / 07</div>
+        <div class="body" style="margin-top:60px;">
+          <h2 class="h1">用<span class="hl">提示詞</span>批量生成主題</h2>
+          <p class="p">我會給 Claude 一個指令：「根據以下三個內容支柱，幫我生成 30 個 IG 貼文主題，每個主題附一句鉤子開頭。」</p>
+          <p class="p">一次輸出，你就有一個月的素材庫。<br>
+            不是叫它替你寫，是叫它幫你<span class="hl">預先思考</span>。</p>
+          <p class="p">接著再針對你最喜歡的主題，單獨進去深挖文案——速度快三倍，品質不打折。</p>
+          <div class="quote">一個好提示詞，<br>值得你花三十分鐘磨。</div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="footer">
+          <span>SHARE</span>
+          <div class="progress" style="--p:57%;"></div>
+          <span>SAVE</span>
+        </div>
+      </section>
+
+      <!-- 5. 篩選主題排進發文行事曆 -->
+      <section class="slide bg-olive">
+        <div class="brand">@54jingyi</div>
+        <div class="numchip">③</div>
+        <div class="pagenum">05 / 07</div>
+        <div class="body" style="margin-top:60px;">
+          <h2 class="h1">篩選主題，<br>排進<span class="hl">發文行事曆</span></h2>
+          <p class="p">30 個主題不一定全用。我會快速過一遍，把最有共鳴感的 20 個留下來，按照「教育 → 故事 → 觀點 → 互動」的節奏排列。</p>
+          <p class="p">排程工具我用 Later，但哪個工具不是重點——<span class="hl">重點是你有計畫</span>，不是靠當天心情決定發什麼。</p>
+          <p class="p">系統建好之後，每週只需要花一小時檢查和微調，剩下的時間真的可以去做別的事。</p>
+          <div class="quote">發文靠系統，不靠情緒。</div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="footer">
+          <span>SHARE</span>
+          <div class="progress" style="--p:71%;"></div>
+          <span>SAVE</span>
+        </div>
+      </section>
+
+      <!-- 6. BEFORE / AFTER 對比 -->
+      <section class="slide bg-cream">
+        <div class="brand">@54jingyi</div>
+        <div class="pagenum">06 / 07</div>
+        <div class="body">
+          <h2 class="h1">建立系統前後，<br>差距有多大</h2>
+          <div class="compare">
+            <div class="compare-card before">
+              <div class="compare-eyebrow">BEFORE</div>
+              <div class="compare-num">3–4 hrs</div>
+              <div class="compare-list">
+                每週擠一篇<br>
+                還不一定滿意<br>
+                發文前焦慮半天<br>
+                靈感永遠不夠用
+              </div>
+            </div>
+            <div class="compare-card after">
+              <div class="compare-eyebrow">AFTER</div>
+              <div class="compare-num">45 min</div>
+              <div class="compare-list">
+                每週一次批次<br>
+                整月素材備好<br>
+                發文只是執行<br>
+                腦袋有空想策略
+              </div>
+            </div>
+          </div>
+          <div class="quote">時間省下來，<br>才有底氣做更重要的事。</div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="footer">
+          <span>SHARE</span>
+          <div class="progress" style="--p:85%;"></div>
+          <span>SAVE</span>
+        </div>
+      </section>
+
+      <!-- 7. CTA -->
+      <section class="slide bg-olive">
+        <div class="brand">@54jingyi</div>
+        <div class="pagenum">07 / 07</div>
+        <div class="body cta-center" style="margin-top:0;">
+          <div class="cta-h">想要我用的<br>Claude 提示詞模板？</div>
+          <div class="cta-keyword">留言</div>
+          <div class="cta-keyword"><span class="hl">底氣</span></div>
+          <div class="cta-keyword">直接傳給你</div>
+          <div class="cta-sub">
+            存起來備用，分享給也在卡關的朋友。<br>
+            關注 @54jingyi 不錯過後續更新。
+          </div>
+          <div class="cta-tags">
+            #底氣實驗室　#Claude教學　#AI寫作　#IG內容規劃　#個人品牌
+          </div>
+        </div>
+        <div class="footer">
+          <span>SHARE</span>
+          <div class="progress" style="--p:100%;"></div>
+          <span>SAVE</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="ig-actions">
+    <span>♡</span><span>💬</span><span>📤</span>
+    <span class="right">🔖</span>
+  </div>
+  <div class="ig-caption">
+    <b>54jingyi</b>　30 天 IG 內容，怎麼一次規劃完？<br>
+    這 7 張帶你走完我用 Claude 批量產出的完整流程。<br>
+    留言「底氣」拿提示詞模板 →
+  </div>
+
+  <div class="controls">
+    <button id="prev">← 上一張</button>
+    <div class="dots" id="dots"></div>
+    <button id="next">下一張 →</button>
+  </div>
+</div>
+
+<script>
+  const track = document.getElementById('track');
+  const slides = track.querySelectorAll('.slide');
+  const total = slides.length;
+  const dotsWrap = document.getElementById('dots');
+  let idx = 0;
+
+  for(let i=0;i<total;i++){
+    const d=document.createElement('span');
+    if(i===0)d.classList.add('active');
+    d.addEventListener('click',()=>go(i));
+    dotsWrap.appendChild(d);
+  }
+  const dots = dotsWrap.querySelectorAll('span');
+
+  function go(i){
+    idx = Math.max(0, Math.min(total-1, i));
+    track.style.transform = `translateX(-${idx*100}%)`;
+    dots.forEach((d,j)=>d.classList.toggle('active',j===idx));
+  }
+
+  document.getElementById('prev').addEventListener('click',()=>go(idx-1));
+  document.getElementById('next').addEventListener('click',()=>go(idx+1));
+
+  document.addEventListener('keydown',(e)=>{
+    if(e.key==='ArrowLeft')go(idx-1);
+    if(e.key==='ArrowRight')go(idx+1);
+  });
+
+  let startX=0, dx=0, dragging=false;
+  const carousel=document.getElementById('carousel');
+  const onStart=(x)=>{startX=x;dragging=true;dx=0;};
+  const onMove=(x)=>{if(dragging)dx=x-startX;};
+  const onEnd=()=>{
+    if(!dragging)return;
+    if(Math.abs(dx)>50){ dx<0?go(idx+1):go(idx-1); }
+    dragging=false;dx=0;
+  };
+  carousel.addEventListener('mousedown',e=>onStart(e.clientX));
+  carousel.addEventListener('mousemove',e=>onMove(e.clientX));
+  carousel.addEventListener('mouseup',onEnd);
+  carousel.addEventListener('mouseleave',onEnd);
+  carousel.addEventListener('touchstart',e=>onStart(e.touches[0].clientX),{passive:true});
+  carousel.addEventListener('touchmove',e=>onMove(e.touches[0].clientX),{passive:true});
+  carousel.addEventListener('touchend',onEnd);
+</script>
+</body>
+</html>
